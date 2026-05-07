@@ -16,6 +16,7 @@ export default class AddContactCenterGroupModal extends LightningModal {
     selectedOptions = ['emailQueue', 'voiceQueue'];
 
     @track chatConcurrency = 0;
+    @track showConcurrencyTooltip = false;
 
     static MIN_VALUE_NO_CHAT = 0;
     static MIN_VALUE_CHAT = 1;
@@ -87,6 +88,14 @@ export default class AddContactCenterGroupModal extends LightningModal {
         if (!this.isChatConcurrencyDisabled && this.chatConcurrency < AddContactCenterGroupModal.MIN_VALUE_CHAT) {
             this.chatConcurrency = AddContactCenterGroupModal.MIN_VALUE_CHAT;
         }
+    }
+
+    showTooltip() {
+        this.showConcurrencyTooltip = true;
+    }
+
+    hideTooltip() {
+        this.showConcurrencyTooltip = false;
     }
 
     handleDecrement() {

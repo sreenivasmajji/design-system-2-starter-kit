@@ -57,14 +57,23 @@
             <div class="slds-form-element">
                 <label class="slds-form-element__label">
                     Chat Concurrency
-                    <lightning-button-icon
-                        icon-name="utility:info"
-                        alternative-text="More information about Chat Concurrency"
-                        title="More information about Chat Concurrency"
-                        variant="bare"
-                        size="x-small"
-                        class="slds-m-left_xx-small">
-                    </lightning-button-icon>
+                    <span class="my-tooltip-anchor" onmouseenter={showTooltip} onmouseleave={hideTooltip} onfocus={showTooltip} onblur={hideTooltip}>
+                        <lightning-button-icon
+                            icon-name="utility:info"
+                            alternative-text="More information about Chat Concurrency"
+                            variant="bare"
+                            size="x-small"
+                            aria-describedby="concurrency-tooltip"
+                            class="slds-m-left_xx-small my-info-icon">
+                        </lightning-button-icon>
+                        <template if:true={showConcurrencyTooltip}>
+                            <div class="slds-tooltip slds-nubbin_top my-tooltip" role="tooltip" id="concurrency-tooltip">
+                                <div class="slds-tooltip__body">
+                                    Chat concurrency defines how many chats can be active at a single moment in time.
+                                </div>
+                            </div>
+                        </template>
+                    </span>
                 </label>
                 <div class="slds-form-element__control">
                     <div class={counterClass} role="group" aria-label="Chat Concurrency" aria-disabled={isChatConcurrencyDisabled}>

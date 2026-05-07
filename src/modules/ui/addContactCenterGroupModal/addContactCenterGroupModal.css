@@ -1,3 +1,30 @@
+/* Force the info button icon to exactly 16x16px (--slds-g-sizing-base = 1rem) */
+.my-info-icon {
+    width: var(--slds-g-sizing-base, 1rem);
+    height: var(--slds-g-sizing-base, 1rem);
+}
+
+/* Tooltip anchor — positions the floating tooltip relative to the info icon */
+.my-tooltip-anchor {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* SLDS tooltip positioned below the icon with a top-pointing nubbin */
+.my-tooltip {
+    position: absolute;
+    top: calc(100% + var(--slds-g-spacing-2, 0.5rem));
+    /* centers tooltip over icon; no SLDS hook for % or translateX — intentional */
+    left: 50%; /* stylelint-disable-line */
+    transform: translateX(-50%); /* stylelint-disable-line */
+    z-index: 9000;
+    white-space: normal;
+    /* no SLDS hook for 14rem min-width — intentional */
+    min-width: 14rem; /* stylelint-disable-line */
+    max-width: var(--slds-g-sizing-15, 20rem);
+}
+
 /* Counter: single bordered pill with − value + all inline */
 .my-counter {
     display: inline-flex;
