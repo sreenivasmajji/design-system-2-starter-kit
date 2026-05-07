@@ -48,4 +48,11 @@ export const routes = [
     title: (params) => `Contact ${params.id}`,
     navHighlight: 'contacts',
   },
+  {
+    path: '/contact-center-group',
+    component: 'page-contact-center-group',
+    title: 'Contact Center Group',
+    navPage: 'contactCenterGroup',
+    navLabel: 'Contact Center Group',
+  },
 ];

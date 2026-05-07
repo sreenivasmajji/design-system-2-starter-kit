@@ -1,0 +1,103 @@
+<template>
+    <lightning-modal-header label="Add Contact Center Group">
+    </lightning-modal-header>
+
+    <lightning-modal-body>
+        <div class="slds-p-around_medium">
+
+            <!-- Scoped Notification - Informational -->
+            <div class="slds-scoped-notification slds-media slds-media_center slds-theme_info slds-m-bottom_medium"
+                 role="status">
+                <div class="slds-media__figure">
+                    <lightning-icon
+                        icon-name="utility:info"
+                        alternative-text="Information"
+                        size="small"
+                        class="slds-icon-text-default">
+                    </lightning-icon>
+                </div>
+                <div class="slds-media__body">
+                    <p>You might need to specify how many sessions the agent can manage at once.</p>
+                </div>
+            </div>
+
+            <!-- Chat Concurrency Counter -->
+            <div class="slds-form-element slds-m-bottom_small">
+                <label class="slds-form-element__label">
+                    Chat Concurrency
+                    <lightning-button-icon
+                        icon-name="utility:info"
+                        alternative-text="More information about Chat Concurrency"
+                        title="More information about Chat Concurrency"
+                        variant="bare"
+                        size="x-small"
+                        class="slds-m-left_xx-small">
+                    </lightning-button-icon>
+                </label>
+                <div class="slds-form-element__control">
+                    <div class="my-counter" role="group" aria-label="Chat Concurrency">
+                        <button
+                            class="my-counter__btn"
+                            type="button"
+                            aria-label="Decrease concurrency"
+                            title="Decrease"
+                            onclick={handleDecrement}>
+                            <lightning-icon
+                                icon-name="utility:dash"
+                                alternative-text="Decrease"
+                                size="x-small">
+                            </lightning-icon>
+                        </button>
+                        <span class="my-counter__value" aria-live="polite">{concurrencyValue}</span>
+                        <button
+                            class="my-counter__btn"
+                            type="button"
+                            aria-label="Increase concurrency"
+                            title="Increase"
+                            onclick={handleIncrement}>
+                            <lightning-icon
+                                icon-name="utility:add"
+                                alternative-text="Increase"
+                                size="x-small">
+                            </lightning-icon>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </lightning-modal-body>
+
+    <lightning-modal-footer>
+        <div class="slds-grid slds-grid_align-spread slds-col">
+
+            <!-- Left: Back -->
+            <div>
+                <lightning-button
+                    label="Back"
+                    variant="brand-outline"
+                    onclick={handleBack}
+                    title="Go back">
+                </lightning-button>
+            </div>
+
+            <!-- Right: Cancel + Save -->
+            <div class="slds-button-group" role="group">
+                <lightning-button
+                    label="Cancel"
+                    variant="brand-outline"
+                    onclick={handleCancel}
+                    title="Cancel">
+                </lightning-button>
+                <lightning-button
+                    label="Save"
+                    variant="brand"
+                    onclick={handleSave}
+                    title="Save"
+                    class="slds-m-left_x-small">
+                </lightning-button>
+            </div>
+
+        </div>
+    </lightning-modal-footer>
+</template>

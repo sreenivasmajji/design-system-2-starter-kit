@@ -1,0 +1,44 @@
+/* Counter: single bordered pill with − value + all inline */
+.my-counter {
+    display: inline-flex;
+    align-items: center;
+    height: var(--slds-g-sizing-9, 2rem);
+    border: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-2, #5c5c5c);
+    border-radius: var(--slds-g-radius-border-2, 0.25rem);
+    background: var(--slds-g-color-surface-1, #ffffff);
+    overflow: hidden;
+}
+
+.my-counter__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--slds-g-sizing-9, 2rem);
+    /* stretch to fill the flex row — no SLDS hook equivalent for 100%; intentional */
+    align-self: stretch;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: var(--slds-g-color-on-surface-2, #2e2e2e);
+    flex-shrink: 0;
+}
+
+.my-counter__btn:hover {
+    background: var(--slds-g-color-surface-2, #f3f3f3);
+}
+
+.my-counter__btn:active {
+    background: var(--slds-g-color-surface-3, #e5e5e5);
+}
+
+/* 16px (--slds-g-spacing-4) padding on each side of the number */
+.my-counter__value {
+    padding: 0 var(--slds-g-spacing-4, 1rem);
+    font-size: var(--slds-g-font-size-base, 0.8125rem);
+    font-family: var(--slds-g-font-family-base, sans-serif);
+    color: var(--slds-g-color-on-surface-2, #2e2e2e);
+    text-align: center;
+    border-left: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-2, #5c5c5c);
+    border-right: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-2, #5c5c5c);
+    user-select: none;
+}

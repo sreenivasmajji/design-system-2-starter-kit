@@ -1,0 +1,124 @@
+<template>
+    <lightning-modal-header label="Add Contact Center Group">
+    </lightning-modal-header>
+
+    <lightning-modal-body>
+        <div class="slds-p-around_medium">
+
+            <!-- API Name -->
+            <lightning-input
+                label="API Name"
+                value={apiName}
+                required
+                onchange={handleApiNameChange}
+                class="slds-m-bottom_small">
+            </lightning-input>
+
+            <!-- Description -->
+            <lightning-input
+                label="Description"
+                value={description}
+                required
+                onchange={handleDescriptionChange}
+                class="slds-m-bottom_small">
+            </lightning-input>
+
+            <!-- Amazon Connect Routing Profile -->
+            <lightning-radio-group
+                label="Amazon Connect Routing Profile"
+                options={radioOptions}
+                value={selectedRadio}
+                onchange={handleRadioChange}
+                class="slds-m-bottom_small">
+            </lightning-radio-group>
+
+            <!-- Default Outbound Queue -->
+            <lightning-combobox
+                label="Default Outbound Queue"
+                value={selectedQueue}
+                options={queueOptions}
+                required
+                onchange={handleQueueChange}
+                class="slds-m-bottom_small">
+            </lightning-combobox>
+
+            <!-- Associated Queue (Dual Listbox) -->
+            <lightning-dual-listbox
+                label="Associated Queue"
+                source-label="Available Queues"
+                selected-label="Selected"
+                options={dualListboxOptions}
+                value={selectedOptions}
+                onchange={handleDualListboxChange}
+                class="slds-m-bottom_small">
+            </lightning-dual-listbox>
+
+            <!-- Chat Concurrency -->
+            <div class="slds-form-element">
+                <label class="slds-form-element__label">
+                    Chat Concurrency
+                    <lightning-button-icon
+                        icon-name="utility:info"
+                        alternative-text="More information about Chat Concurrency"
+                        title="More information about Chat Concurrency"
+                        variant="bare"
+                        size="x-small"
+                        class="slds-m-left_xx-small">
+                    </lightning-button-icon>
+                </label>
+                <div class="slds-form-element__control">
+                    <div class={counterClass} role="group" aria-label="Chat Concurrency" aria-disabled={isChatConcurrencyDisabled}>
+                        <button
+                            class="my-counter__btn"
+                            type="button"
+                            aria-label="Decrease concurrency"
+                            title="Decrease"
+                            disabled={isChatConcurrencyDisabled}
+                            onclick={handleDecrement}>
+                            <lightning-icon
+                                icon-name="utility:dash"
+                                alternative-text="Decrease"
+                                size="x-small">
+                            </lightning-icon>
+                        </button>
+                        <span class="my-counter__value" aria-live="polite">{chatConcurrency}</span>
+                        <button
+                            class="my-counter__btn"
+                            type="button"
+                            aria-label="Increase concurrency"
+                            title="Increase"
+                            disabled={isChatConcurrencyDisabled}
+                            onclick={handleIncrement}>
+                            <lightning-icon
+                                icon-name="utility:add"
+                                alternative-text="Increase"
+                                size="x-small">
+                            </lightning-icon>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </lightning-modal-body>
+
+    <lightning-modal-footer>
+        <div class="slds-grid slds-grid_align-end slds-col">
+            <div class="slds-button-group" role="group">
+                <lightning-button
+                    label="Cancel"
+                    variant="brand-outline"
+                    onclick={handleCancel}
+                    title="Cancel">
+                </lightning-button>
+                <lightning-button
+                    label="Save"
+                    variant="brand"
+                    onclick={handleSave}
+                    title="Save"
+                    class="slds-m-left_x-small">
+                </lightning-button>
+            </div>
+        </div>
+    </lightning-modal-footer>
+</template>
